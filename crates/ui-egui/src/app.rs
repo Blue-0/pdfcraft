@@ -35,6 +35,7 @@ mod links;
 #[cfg(any(target_os = "macos", test))]
 mod metal_fullscreen;
 pub(crate) mod picks;
+mod phone;
 mod prefs;
 // Reloading a document whose file changed on disk; the web watches no files.
 #[cfg(not(target_arch = "wasm32"))]
@@ -314,6 +315,7 @@ impl PdfCraftApp {
             show_page_boxes: false,
             blank_paper: crate::paper::Paper::system(),
             mode_override: None,
+            phone_layout: false,
             left: LeftPanel::AllTools,
             last_right: RightPanel::Comments,
             notice_inset: 0.0,
@@ -951,6 +953,7 @@ impl PdfCraftApp {
         // Forms' scripts read Highlight fields as `app.runtimeHighlight`.
         let highlight = self.active.and_then(|i| self.views.get(i)).map_or(self.highlight_fields, |v| v.session.highlight_fields);
         self.session.set_field_highlight(highlight);
+        self.fit_panels_to_screen(&ctx);
         panes::frame(self, &ctx);
         self.sync_titles(&ctx);
         // The accessible window takes the same name, so a screen reader (AT-SPI on Linux, UIA on
