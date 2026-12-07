@@ -28,6 +28,16 @@ from the same origin or allow the app's origin through CORS. If the user starts 
 the download finishes, the downloaded file opens in a background tab; the current document,
 workspace and Save target stay selected. Click the downloaded file's tab to switch to it.
 
+## Container (Dokploy, Docker)
+
+`packaging/web/Dockerfile` builds the site from source and serves it with nginx and the rules in
+`packaging/web/nginx.conf`. From the repository root:
+`docker build -f packaging/web/Dockerfile -t pdfcraft-web .`, then
+`docker run --rm -p 8080:80 pdfcraft-web`. On Dokploy choose Build Type **Dockerfile**, Dockerfile
+path `packaging/web/Dockerfile`, Docker context `.` and container port 80; Nixpacks can't build
+this repository. The build compiles a release WebAssembly app and takes a long time and several
+GB of memory. Install and offline use need HTTPS, so put the domain behind the host's TLS.
+
 ## Install and offline use
 
 Open the site once over HTTPS (or `http://localhost`) and the browser keeps a copy of every file in
