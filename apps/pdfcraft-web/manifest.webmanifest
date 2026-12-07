@@ -1,0 +1,15 @@
+{
+  "name": "PdfCraft",
+  "short_name": "PdfCraft",
+  "description": "View and edit PDF files. Works offline once installed.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "background_color": "#f1f1f3",
+  "theme_color": "#f1f1f3",
+  "icons": [
+    { "src": "icons/256/ai.storyteller.pdfcraft.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "icons/512/ai.storyteller.pdfcraft.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

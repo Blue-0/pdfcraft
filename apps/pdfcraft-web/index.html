@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PdfCraft</title>
+    <!-- Install on a phone's home screen and open offline (manifest.webmanifest; sw.js is written by `cargo xtask web-pwa`). -->
+    <link data-trunk rel="copy-file" href="manifest.webmanifest" />
+    <link data-trunk rel="copy-file" href="../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.pdfcraft.png" data-target-path="icons/256" />
+    <link data-trunk rel="copy-file" href="../../assets/app-icon/hicolor/512x512/apps/ai.storyteller.pdfcraft.png" data-target-path="icons/512" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/256/ai.storyteller.pdfcraft.png" />
+    <meta name="theme-color" content="#f1f1f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#19191c" media="(prefers-color-scheme: dark)" />
     <link data-trunk rel="rust" data-wasm-opt="z" />
     <!-- Recognises text off the page's thread (crates/ui-egui/src/workflows/ocr_web.rs). -->
     <link data-trunk rel="rust" href="../pdfcraft-ocr-worker/Cargo.toml" data-type="worker" data-loader-shim data-bindgen-target="web" data-wasm-opt="3" />

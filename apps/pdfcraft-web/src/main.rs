@@ -14,6 +14,7 @@ fn main() {
 
     use pdfcraft_ui_egui::{AppServices, PdfCraftApp};
 
+    register_offline_copy();
     let options = eframe::WebOptions { renderer: eframe::Renderer::Glow, ..Default::default() };
     wasm_bindgen_futures::spawn_local(async move {
         let Some(canvas) = app_canvas() else { return };
@@ -111,6 +112,24 @@ fn main() {
             if let Some(bridge) = app_canvas().as_ref().and_then(host::Bridge::connect) {
                 bridge.post_failed(&e.as_string().unwrap_or_else(|| format!("{e:?}")));
             }
+        }
+    });
+}
+
+/// Asks the browser to keep an offline copy of the site (`sw.js`, written by `cargo xtask web-pwa`),
+/// so the installed app opens without a connection. Not when another page frames PdfCraft: that
+/// page owns its caching. A browser without service workers, or a page that is not on HTTPS or
+/// localhost, simply runs online.
+#[cfg(target_arch = "wasm32")]
+fn register_offline_copy() {
+    if query_flag("embedded") || query_param("host").is_some() {
+        return;
+    }
+    let Some(window) = web_sys::window() else { return };
+    let container = window.navigator().service_worker();
+    wasm_bindgen_futures::spawn_local(async move {
+        if let Err(e) = wasm_bindgen_futures::JsFuture::from(container.register("./sw.js")).await {
+            eframe::web_sys::console::warn_1(&format!("PdfCraft: no offline copy: {e:?}").into());
         }
     });
 }
