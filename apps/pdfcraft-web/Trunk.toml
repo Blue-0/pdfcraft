@@ -16,3 +16,9 @@ port = 8766
 stage = "post_build"
 command = "cargo"
 command_arguments = ["xtask", "web-worker-link"]
+
+# The service worker lists the finished site, so it runs after the worker files have their final names.
+[[hooks]]
+stage = "post_build"
+command = "cargo"
+command_arguments = ["xtask", "web-pwa"]

@@ -9,6 +9,8 @@ static site in `pdfcraft-web-<version>/`:
 | `pdfcraft-web-<hash>.js` | wasm-bindgen glue (generated, ES module) |
 | `pdfcraft-web-<hash>_bg.wasm` | The app, about 13 MB, or 5 MB with compression |
 | `pdfcraft-ocr-worker-<hash>.js`, `_bg.wasm`, `_loader.js` | The text recognition worker (about 3 MB), started only when OCR runs |
+| `manifest.webmanifest`, `icons/` | Lets a phone or desktop browser install the site as an app |
+| `sw.js` | Generated service worker: keeps an offline copy of the site (see below) |
 | `_headers`, `.htaccess` | Sample header rules for Netlify/Cloudflare Pages and Apache |
 | `models/` | The text recognition (OCR) models, about 12 MB, with their licences (CC-BY-SA-4.0) |
 
@@ -25,6 +27,19 @@ Add `?file=<URL-encoded document URL>` to open a PDF on startup. The document mu
 from the same origin or allow the app's origin through CORS. If the user starts working before
 the download finishes, the downloaded file opens in a background tab; the current document,
 workspace and Save target stay selected. Click the downloaded file's tab to switch to it.
+
+## Install and offline use
+
+Open the site once over HTTPS (or `http://localhost`) and the browser keeps a copy of every file in
+`sw.js`'s list (about 13 MB, 5 MB compressed). After that PdfCraft opens without a connection, and
+the browser offers to install it: Chrome and Edge show an install button, Safari on iOS has Share
+▸ Add to Home Screen. The text recognition models are not part of the first download; they are
+kept after the first use of Scan & OCR, so recognise a page once while online.
+
+A new release is downloaded in the background and takes over the next time PdfCraft is opened
+with no other PdfCraft tab or window open. `sw.js` and `manifest.webmanifest` must not be cached
+by the server (the sample rules do this). Pages that frame PdfCraft (`?host=parent`, `?embedded`)
+do not register the worker. Safari may clear a site's data after weeks of not using it.
 
 ## Required server settings
 

@@ -16,6 +16,7 @@ mod pdf_deps;
 mod screenshots;
 mod version;
 mod web;
+mod web_pwa;
 
 type Command = fn(&[String]) -> anyhow::Result<()>;
 
@@ -64,6 +65,11 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "web-worker-link",
         "Hash the web build's OCR worker files and name the worker in index.html (a Trunk post-build hook runs it)",
         web::worker_link,
+    ),
+    (
+        "web-pwa",
+        "Write the web build's service worker (offline copy of the site; a Trunk post-build hook runs it after web-worker-link)",
+        web_pwa::run,
     ),
 ];
 
