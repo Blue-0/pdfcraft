@@ -34,8 +34,8 @@ mod keys;
 mod links;
 #[cfg(any(target_os = "macos", test))]
 mod metal_fullscreen;
-pub(crate) mod picks;
 mod phone;
+pub(crate) mod picks;
 mod prefs;
 // Reloading a document whose file changed on disk; the web watches no files.
 #[cfg(not(target_arch = "wasm32"))]
