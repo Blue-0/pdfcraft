@@ -66,12 +66,14 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "Hash the web build's OCR worker files and name the worker in index.html (a Trunk post-build hook runs it)",
         web::worker_link,
     ),
-    (
-        "web-pwa",
-        "Write the web build's service worker (offline copy of the site; a Trunk post-build hook runs it after web-worker-link)",
-        web_pwa::run,
-    ),
+    ("web-post-build", "web-worker-link, then web-pwa: the web build's one Trunk post-build hook (its hooks run at the same time)", web_post_build),
+    ("web-pwa", "Write the web build's service worker (offline copy of the site; web-post-build runs it after web-worker-link)", web_pwa::run),
 ];
+
+fn web_post_build(args: &[String]) -> anyhow::Result<()> {
+    web::worker_link(args)?;
+    web_pwa::run(args)
+}
 
 fn version_cmd(args: &[String]) -> anyhow::Result<()> {
     let args: Vec<&str> = args.iter().map(String::as_str).collect();

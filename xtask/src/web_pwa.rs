@@ -6,8 +6,8 @@
 //! answers from the cache first, and keeps the OCR models (`models/`, added by
 //! packaging/web/package.sh and fetched on first use) in a cache of their own that survives
 //! updates. A new build gets a new cache name from the files' contents and waits until the old
-//! pages are closed, so a page is never served half old and half new. Trunk runs this after
-//! `web-worker-link` (apps/pdfcraft-web/Trunk.toml); the page registers the worker from Rust
+//! pages are closed, so a page is never served half old and half new. Trunk runs this through
+//! `web-post-build`, after `web-worker-link` (apps/pdfcraft-web/Trunk.toml); the page registers the worker from Rust
 //! (apps/pdfcraft-web/src/main.rs).
 
 use std::path::{Path, PathBuf};

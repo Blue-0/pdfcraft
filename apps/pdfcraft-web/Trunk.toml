@@ -11,14 +11,9 @@ addresses = ["127.0.0.1"]
 port = 8766
 
 # Trunk leaves the OCR worker's files unhashed and unnamed in index.html: hash them and name the
-# worker for the page (xtask/src/web.rs).
+# worker for the page (xtask/src/web.rs). Then write the service worker, which lists the finished
+# site (xtask/src/web_pwa.rs). One hook: Trunk runs the hooks of a stage at the same time.
 [[hooks]]
 stage = "post_build"
 command = "cargo"
-command_arguments = ["xtask", "web-worker-link"]
-
-# The service worker lists the finished site, so it runs after the worker files have their final names.
-[[hooks]]
-stage = "post_build"
-command = "cargo"
-command_arguments = ["xtask", "web-pwa"]
+command_arguments = ["xtask", "web-post-build"]
