@@ -235,6 +235,8 @@ pub struct PdfCraftApp {
     pub(crate) host: std::sync::Arc<craft::host::Host>,
     host_date_language: Option<String>,
     ui_font_language: Option<&'static str>,
+    /// The window was phone-sized on the last pass (`app/phone.rs`).
+    phone_layout: bool,
     /// Asks for a frame from any thread; every queue calls it when a job finishes.
     pub(crate) wake: craft::host::Wake,
     /// Files the operating system, another launch, a drop or the embedding page asked to open.
